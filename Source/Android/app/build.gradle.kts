@@ -36,9 +36,10 @@ android {
     }
 
     defaultConfig {
-        // Orca Lite uses its own application ID so it installs alongside official Dolphin.
-        // The Kotlin/JNI namespace stays org.dolphinemu.dolphinemu to keep upstream merges simple.
-        applicationId = "io.github.nelsonh612.orcalite"
+        // Orca Lite Core uses its own application ID so it installs alongside official Dolphin
+        // and Orca Lite. The Kotlin/JNI namespace stays org.dolphinemu.dolphinemu to keep
+        // upstream merges simple.
+        applicationId = "io.github.nelsonh612.orcalitecore"
         minSdk = 24
         targetSdk = 37
 
@@ -71,7 +72,7 @@ android {
                 signingConfig = signingConfigs.getByName("release")
             }
 
-            resValue("string", "app_name_suffixed", "Orca Lite")
+            resValue("string", "app_name_suffixed", "Orca Lite Core")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
@@ -83,7 +84,7 @@ android {
         // Signed by debug key disallowing distribution on Play Store.
         // Attaches "debug" suffix to version and package name, allowing installation alongside the release build.
         debug {
-            resValue("string", "app_name_suffixed", "Orca Lite Debug")
+            resValue("string", "app_name_suffixed", "Orca Lite Core Debug")
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
             isJniDebuggable = true

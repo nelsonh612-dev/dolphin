@@ -22,6 +22,9 @@ void SetCurrentThreadAffinity(u32 mask);
 // Orca Lite: on Android, restricts the calling thread to the CPU cores with the highest
 // maximum frequency (the "big" cores of big.LITTLE SoCs). No-op elsewhere or on failure.
 void PinCurrentThreadToFastCores();
+// Orca Lite Core: the opposite, for background work (shader compiling): the cores below the
+// fastest frequency. No-op elsewhere, on symmetric SoCs or on failure.
+void PinCurrentThreadToSlowCores();
 
 void SleepCurrentThread(int ms);
 

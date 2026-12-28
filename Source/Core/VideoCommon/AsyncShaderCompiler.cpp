@@ -206,6 +206,8 @@ void AsyncShaderCompiler::WorkerThreadExit(void* param)
 void AsyncShaderCompiler::WorkerThreadEntryPoint(void* param)
 {
   Common::SetCurrentThreadName("AsyncShaderCompiler Worker");
+  // Orca Lite Core: shader compiles on the slower cores, away from the CPU and video threads.
+  Common::PinCurrentThreadToSlowCores();
 
   // Initialize worker thread with backend-specific method.
   if (!WorkerThreadInitWorkerThread(param))

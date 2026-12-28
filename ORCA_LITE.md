@@ -1,3 +1,15 @@
+# Orca Lite Core
+
+**Orca Lite Core** (rama `orca-lite-core`) es la versión de Orca Lite para teléfonos de
+gama baja: se instala aparte (`io.github.nelsonh612.orcalitecore`) y suma a Orca Lite:
+
+| Cambio | Detalle |
+|---|---|
+| Nombre de la app | Orca Lite Core |
+| Audio (Android) | Búfer de 120 ms y "conservar tono" activado: si el juego va por debajo del 100 %, el sonido se estira en vez de cortarse |
+| Shaders | Los hilos que compilan shaders van a los núcleos lentos (Cortex-A55), lejos de los hilos de CPU y video (núcleos rápidos) |
+| APK | Solo arm64-v8a |
+
 # Orca Lite
 
 **Orca Lite** es una versión no oficial de [Dolphin Emulator](https://dolphin-emu.org)

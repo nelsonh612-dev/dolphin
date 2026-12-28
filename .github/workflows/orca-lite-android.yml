@@ -1,4 +1,4 @@
-name: Orca Lite Android APK
+name: Orca Lite Core Android APK
 
 on:
   workflow_dispatch:
@@ -6,6 +6,7 @@ on:
     branches:
       - main
       - orca-lite
+      - orca-lite-core
   pull_request:
 
 permissions:
@@ -18,8 +19,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # armeabi-v7a is an experimental JIT-less build for phones with 32-bit Android.
-        abi: [arm64-v8a, armeabi-v7a]
+        # Orca Lite Core: 64-bit phones only (the 32-bit build has no JIT and is too slow).
+        abi: [arm64-v8a]
     timeout-minutes: 120
     env:
       NDK_VERSION: "30.0.15729638"
@@ -82,7 +83,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: orca-lite-release-${{ matrix.abi }}
+          name: orca-lite-core-release-${{ matrix.abi }}
           path: Source/Android/app/build/outputs/apk/release/*.apk
           if-no-files-found: error
           retention-days: 14

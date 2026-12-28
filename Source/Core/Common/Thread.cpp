@@ -165,6 +165,60 @@ void SleepCurrentThread(int ms)
   usleep(1000 * ms);
 }
 
+#ifdef ANDROID
+// Maximum frequency of each CPU (0 = offline or unknown); returns the fastest one.
+static long ReadMaxFrequencies(long (&max_freq)[64], int& online)
+{
+  long best = 0;
+  online = 0;
+  for (int cpu = 0; cpu < 64; ++cpu)
+  {
+    max_freq[cpu] = 0;
+    char path[96];
+    snprintf(path, sizeof(path), "/sys/devices/system/cpu/cpu%d/cpufreq/cpuinfo_max_freq", cpu);
+    FILE* file = fopen(path, "r");
+    if (!file)
+      continue;
+    if (fscanf(file, "%ld", &max_freq[cpu]) == 1 && max_freq[cpu] > 0)
+    {
+      ++online;
+      if (max_freq[cpu] > best)
+        best = max_freq[cpu];
+    }
+    else
+    {
+      max_freq[cpu] = 0;
+    }
+    fclose(file);
+  }
+  return best;
+}
+#endif
+
+void PinCurrentThreadToSlowCores()
+{
+#ifdef ANDROID
+  long max_freq[64];
+  int online = 0;
+  const long best = ReadMaxFrequencies(max_freq, online);
+  if (best <= 0)
+    return;
+  cpu_set_t cpu_set;
+  CPU_ZERO(&cpu_set);
+  int slow = 0;
+  for (int cpu = 0; cpu < 64; ++cpu)
+  {
+    if (max_freq[cpu] > 0 && max_freq[cpu] * 10 < best * 9)
+    {
+      CPU_SET(cpu, &cpu_set);
+      ++slow;
+    }
+  }
+  if (slow > 0 && slow < online)
+    sched_setaffinity(0, sizeof(cpu_set), &cpu_set);
+#endif
+}
+
 void PinCurrentThreadToFastCores()
 {
 #ifdef ANDROID
